@@ -1,0 +1,93 @@
+{
+ "patrones": {
+  "02-fabrica-metodo": {
+   "titulo": "Factory Method",
+   "es": "Método fábrica",
+   "definicion": "Define una **interfaz para crear un objeto**, pero deja que **las subclases decidan qué clase instanciar**. Permite que una clase delegue la creación en sus subclases.",
+   "problema": "La barra se divide en estaciones (café caliente, bar frío y té). El proceso de **atender** un pedido es idéntico —crear, verificar la receta, registrar—, pero cada estación prepara una bebida distinta. Un `if/switch` por tipo de bebida crecería con cada estación nueva.",
+   "solucion": "`EstacionBebidas` (creador abstracto) implementa `atenderPedido()` y declara el método fábrica abstracto `crearBebida(Tamanio)`. Cada estación concreta lo sobrescribe y devuelve su producto: `Cappuccino`, `ColdBrew` o `TeChaiLatte`.",
+   "roles": [
+    [
+     "Producto",
+     "`Bebida` / `BebidaBase`",
+     "Interfaz común de lo que se crea."
+    ],
+    [
+     "Producto concreto",
+     "`Cappuccino`, `ColdBrew`, `TeChaiLatte`",
+     "Bebidas reales."
+    ],
+    [
+     "Creador",
+     "`EstacionBebidas`",
+     "Declara `crearBebida()` y lo usa en `atenderPedido()`."
+    ],
+    [
+     "Creador concreto",
+     "`EstacionCafeCaliente`, `EstacionBarFrio`, `EstacionTe`",
+     "Deciden qué bebida crear."
+    ]
+   ],
+   "ventajas": [
+    "Principio abierto/cerrado: una estación de matcha es solo una subclase nueva (hay una prueba que lo demuestra).",
+    "El algoritmo común (`atenderPedido`) no conoce las clases concretas.",
+    "Bajo acoplamiento entre quien usa y quien crea."
+   ],
+   "desventajas": [
+    "Una jerarquía de creadores paralela a la de productos (más clases).",
+    "Para variaciones simples puede ser excesivo frente a una fábrica parametrizada."
+   ],
+   "cuando": "Cuando una clase no puede anticipar qué objetos debe crear, o cuando quieres que las subclases especifiquen los productos manteniendo un proceso común.",
+   "cu": "CU-02 Atender pedidos de bebidas por estación",
+   "codigo": "public Bebida atenderPedido(Tamanio tamanio) {\n    Objects.requireNonNull(tamanio, \"Se debe indicar el tamaño\");\n    Bebida bebida = crearBebida(tamanio);   // <- aquí actúa el Factory Method\n    if (bebida.obtenerPasosPreparacion().isEmpty()) {\n        throw new IllegalStateException(\"La bebida no tiene receta\");\n    }\n    bebidasEntregadas.add(bebida);\n    return bebida;\n}\n\n// En EstacionBarFrio:\n@Override\nprotected Bebida crearBebida(Tamanio tamanio) {\n    return new ColdBrew(tamanio);\n}",
+   "analogia": "El cajero no prepara bebidas: manda el pedido a la estación correcta y cada estación sabe qué bebida crear.",
+   "foto_principal": "fabrica-metodo-cappuccino.jpg",
+   "galeria": [
+    [
+     "fabrica-metodo-cappuccino.jpg",
+     "EstacionCafeCaliente → Cappuccino"
+    ],
+    [
+     "fabrica-metodo-cold-brew.jpg",
+     "EstacionBarFrio → ColdBrew"
+    ],
+    [
+     "fabrica-metodo-chai.jpg",
+     "EstacionTe → TeChaiLatte"
+    ]
+   ]
+  }
+ },
+ "creditos": {
+  "fabrica-metodo-cappuccino.jpg": {
+   "descripcion": "Cappuccino con arte latte",
+   "autor": "Frettie",
+   "licencia": "CC BY 3.0",
+   "fuente": "https://commons.wikimedia.org/wiki/File:Cappuccino_with_latte_art_on_Coffee_Right_in_Brno,_Brno-City_District.jpg",
+   "tam": [
+    1000,
+    666
+   ]
+  },
+  "fabrica-metodo-cold-brew.jpg": {
+   "descripcion": "Cold brew en vaso con hielo",
+   "autor": "Bex Walton",
+   "licencia": "CC BY 2.0",
+   "fuente": "https://commons.wikimedia.org/wiki/File:Cold_brew_coffee_from_Kafi_Cafe_in_Fitzrovia_(49905675357).jpg",
+   "tam": [
+    360,
+    360
+   ]
+  },
+  "fabrica-metodo-chai.jpg": {
+   "descripcion": "Chai latte servido en taza",
+   "autor": "Andy Li",
+   "licencia": "CC0",
+   "fuente": "https://commons.wikimedia.org/wiki/File:Chai_Latte_-_T_@_The_Dials_2024-02-26.jpg",
+   "tam": [
+    1000,
+    750
+   ]
+  }
+ }
+}

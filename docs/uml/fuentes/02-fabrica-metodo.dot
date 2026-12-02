@@ -1,0 +1,29 @@
+// Diagrama UML generado para la Cafetería The Bear.
+// Renderizar con:  dot -Tsvg 02-fabrica-metodo.dot -o 02-fabrica-metodo.svg   (o ./scripts/generar-diagramas.sh)
+digraph "02-fabrica-metodo" {
+  graph [rankdir=TB, fontname="Helvetica", fontsize=12, labelloc=t, label=<<b>Factory Method · Estaciones de bebidas</b>>, bgcolor="white", pad=0.3, nodesep=0.6, ranksep=0.7];
+  node  [shape=plain, fontname="Helvetica", fontsize=10];
+  edge  [fontname="Helvetica", fontsize=9, color="#4a3426"];
+  Bebida [label=<<table border="0" cellborder="1" cellspacing="0" cellpadding="5" bgcolor="#f6efe6"><tr><td bgcolor="#6b4226"><font color="white"><font point-size="8">«interface»</font><br/><i>Bebida</i></font></td></tr><tr><td align="left" balign="left"> </td></tr><tr><td align="left" balign="left">+ obtenerNombre() : String<br/>+ obtenerTamanio() : Tamanio<br/>+ obtenerPrecio() : BigDecimal<br/>+ esCaliente() : boolean<br/>+ obtenerPasosPreparacion() : List&lt;String&gt;</td></tr></table>>];
+  BebidaBase [label=<<table border="0" cellborder="1" cellspacing="0" cellpadding="5" bgcolor="#f6efe6"><tr><td bgcolor="#6b4226"><font color="white"><font point-size="8">«abstract»</font><br/><i>BebidaBase</i></font></td></tr><tr><td align="left" balign="left">- nombre : String<br/>- precioBase : BigDecimal<br/>- tamanio : Tamanio</td></tr><tr><td align="left" balign="left">+ obtenerPrecio() : BigDecimal</td></tr></table>>];
+  Cappuccino [label=<<table border="0" cellborder="1" cellspacing="0" cellpadding="5" bgcolor="#eef4ea"><tr><td bgcolor="#6b4226"><font color="white"><font point-size="8">«Producto concreto»</font><br/><b>Cappuccino</b></font></td></tr><tr><td align="left" balign="left">+ PRECIO_BASE : String</td></tr><tr><td align="left" balign="left">+ esCaliente()<br/>+ obtenerPasosPreparacion()</td></tr></table>>];
+  ColdBrew [label=<<table border="0" cellborder="1" cellspacing="0" cellpadding="5" bgcolor="#eef4ea"><tr><td bgcolor="#6b4226"><font color="white"><font point-size="8">«Producto concreto»</font><br/><b>ColdBrew</b></font></td></tr><tr><td align="left" balign="left">+ PRECIO_BASE : String</td></tr><tr><td align="left" balign="left">+ esCaliente()<br/>+ obtenerPasosPreparacion()</td></tr></table>>];
+  TeChaiLatte [label=<<table border="0" cellborder="1" cellspacing="0" cellpadding="5" bgcolor="#eef4ea"><tr><td bgcolor="#6b4226"><font color="white"><font point-size="8">«Producto concreto»</font><br/><b>TeChaiLatte</b></font></td></tr><tr><td align="left" balign="left">+ PRECIO_BASE : String</td></tr><tr><td align="left" balign="left">+ esCaliente()<br/>+ obtenerPasosPreparacion()</td></tr></table>>];
+  Estacion [label=<<table border="0" cellborder="1" cellspacing="0" cellpadding="5" bgcolor="#f6efe6"><tr><td bgcolor="#6b4226"><font color="white"><font point-size="8">«Creador abstracto»</font><br/><i>EstacionBebidas</i></font></td></tr><tr><td align="left" balign="left">- bebidasEntregadas : List&lt;Bebida&gt;</td></tr><tr><td align="left" balign="left"># crearBebida(t : Tamanio) : Bebida {abstract}<br/>+ atenderPedido(t : Tamanio) : Bebida<br/>+ obtenerNombreEstacion() : String</td></tr></table>>];
+  EstacionCafeCaliente [label=<<table border="0" cellborder="1" cellspacing="0" cellpadding="5" bgcolor="#fdf3d8"><tr><td bgcolor="#6b4226"><font color="white"><font point-size="8">«Creador concreto»</font><br/><b>EstacionCafeCaliente</b></font></td></tr><tr><td align="left" balign="left"> </td></tr><tr><td align="left" balign="left"># crearBebida(t) : Bebida</td></tr></table>>];
+  EstacionCafeCaliente -> Estacion [arrowhead=onormal, style=solid];
+  EstacionCafeCaliente -> Cappuccino [arrowhead=vee, style=dashed, label="«crea»"];
+  EstacionBarFrio [label=<<table border="0" cellborder="1" cellspacing="0" cellpadding="5" bgcolor="#fdf3d8"><tr><td bgcolor="#6b4226"><font color="white"><font point-size="8">«Creador concreto»</font><br/><b>EstacionBarFrio</b></font></td></tr><tr><td align="left" balign="left"> </td></tr><tr><td align="left" balign="left"># crearBebida(t) : Bebida</td></tr></table>>];
+  EstacionBarFrio -> Estacion [arrowhead=onormal, style=solid];
+  EstacionBarFrio -> ColdBrew [arrowhead=vee, style=dashed, label="«crea»"];
+  EstacionTe [label=<<table border="0" cellborder="1" cellspacing="0" cellpadding="5" bgcolor="#fdf3d8"><tr><td bgcolor="#6b4226"><font color="white"><font point-size="8">«Creador concreto»</font><br/><b>EstacionTe</b></font></td></tr><tr><td align="left" balign="left"> </td></tr><tr><td align="left" balign="left"># crearBebida(t) : Bebida</td></tr></table>>];
+  EstacionTe -> Estacion [arrowhead=onormal, style=solid];
+  EstacionTe -> TeChaiLatte [arrowhead=vee, style=dashed, label="«crea»"];
+  Tamanio [label=<<table border="0" cellborder="1" cellspacing="0" cellpadding="5" bgcolor="#f3eaf7"><tr><td bgcolor="#6b4226"><font color="white"><font point-size="8">«enumeration»</font><br/><b>Tamanio</b></font></td></tr><tr><td align="left" balign="left">CHICO (240 ml, ×1.00)<br/>MEDIANO (355 ml, ×1.20)<br/>GRANDE (473 ml, ×1.40)</td></tr><tr><td align="left" balign="left"> </td></tr></table>>];
+  BebidaBase -> Bebida [arrowhead=onormal, style=dashed];
+  Cappuccino -> BebidaBase [arrowhead=onormal, style=solid];
+  ColdBrew -> BebidaBase [arrowhead=onormal, style=solid];
+  TeChaiLatte -> BebidaBase [arrowhead=onormal, style=solid];
+  Estacion -> Bebida [arrowhead=vee, style=dashed, label="usa"];
+  BebidaBase -> Tamanio [arrowhead=vee, style=solid, label="tamanio"];
+}
